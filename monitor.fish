@@ -23,11 +23,11 @@ function container_stats
     set container $argv[2]
     set cons (
         ssh $host \
-            'cat /proc/$(podman inspect shost -f "{{.State.Pid}}")/net/tcp | grep -v " 0A " | wc -l'
+            "cat /proc/\$(podman inspect $container -f \"{{.State.Pid}}\")/net/tcp* | tail -n +2 | grep -v \" 0A \" | wc -l"
     )
     set smaps "$(
         ssh $host \
-            'cat /proc/$(podman inspect shost -f "{{.State.Pid}}")/smaps_rollup'
+            "cat /proc/\$(podman inspect $container -f \"{{.State.Pid}}\")/smaps_rollup"
     )"
 
     if [ "$cons" = "" ]
